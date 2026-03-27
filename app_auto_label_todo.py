@@ -147,11 +147,12 @@ display_cols = [
 st.dataframe(df[display_cols], use_container_width=True)
 
 # TODO 16
-csv_data = df[display_cols].to_csv(index=False, encoding="utf-8")
+csv_string = df[display_cols].to_csv(index=False, encoding="utf-8-sig")
+csv_bytes = csv_string.encode("utf-8-sig")
 
 st.download_button(
-    label="⬇ Tải về CSV",
-    data=csv_data,
+    label="Tải về file kết quả (CSV)",
+    data=csv_bytes,
     file_name="auto_labels_output.csv",
     mime="text/csv"
 )
